@@ -14,8 +14,3 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(${CMAKE_PROJECT_NAME}
     src/main.c
 )
-
-target_include_directories(${CMAKE_PROJECT_NAME}
-    PRIVATE
-        include
-)
