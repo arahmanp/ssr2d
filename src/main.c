@@ -11,7 +11,7 @@ int main()
         {0.2, 1.0, {0, 0, 255}},
     };
 
-    VertexBuffer vbuf = {3, vlist};
+    VertexBuffer vbuf = createVertexBuffer(3, vlist);
 
     for (size_t i = 0; i < vbuf.n; i++)
     {
