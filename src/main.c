@@ -2,30 +2,43 @@
 #include <stdint.h>
 #include <stdio.h>
 
+// STRUCTS DECLARATION
+
+// RGB Color
 typedef struct {
     uint8_t red;
     uint8_t green;
     uint8_t blue;
 } Color;
 
+// A vertex has position in world space and color
 typedef struct {
     double x;
     double y;
     Color color;
 } Vertex;
 
+// Vertex buffer stores vertices in an array
+// The buffer can only stores up to 65356 vertices
 typedef struct {
     size_t n;
     Vertex *data;
 } VertexBuffer;
 
+// Index buffer stores indices that describe vertex connectivity in an array
+// The index has type uint32_t to store up to 65536 vertices
 typedef struct {
     size_t n;
-    uint32_t *data;
+    uint16_t *data;
 } IndexBuffer;
 
+// FUNCTIONS DECLARATION
+
+// A function to create vertex buffer that contains n vertices
 VertexBuffer createVertexBuffer(size_t n, Vertex *vertices);
-IndexBuffer createIndexBuffer(size_t n, uint32_t *indices);
+
+// A function to create index buffer that contains n indices
+IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
 
 int main() {
     Vertex vertexData[] = {
@@ -34,7 +47,7 @@ int main() {
         {5.3, 2.1, {0, 0, 255}}
     };
 
-    uint32_t indexData[] = {
+    uint16_t indexData[] = {
         0, 1, 2
     };
 
@@ -54,12 +67,14 @@ int main() {
     }
 }
 
+// FUNCTIONS DEFINITION
+
 VertexBuffer createVertexBuffer(size_t n, Vertex *vertices) {
     VertexBuffer newVB = {n, vertices};
     return newVB;
 }
 
-IndexBuffer createIndexBuffer(size_t n, uint32_t *indices) {
+IndexBuffer createIndexBuffer(size_t n, uint16_t *indices) {
     IndexBuffer newIB = {n, indices};
     return newIB;
 }
