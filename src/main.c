@@ -19,16 +19,28 @@ typedef struct {
     Vertex *data;
 } VertexBuffer;
 
+typedef struct {
+    size_t n;
+    uint32_t *data;
+} IndexBuffer;
+
 VertexBuffer createVertexBuffer(size_t n, Vertex *vertices);
+IndexBuffer createIndexBuffer(size_t n, uint32_t *indices);
 
 int main() {
-    Vertex vertexList[] = {
+    Vertex vertexData[] = {
         {1.5, 3.0, {255, 0, 0}},
         {0.0, 2.4, {0, 255, 0}},
         {5.3, 2.1, {0, 0, 255}}
     };
 
-    VertexBuffer vb = createVertexBuffer(3, vertexList);
+    uint32_t indexData[] = {
+        0, 1, 2
+    };
+
+    VertexBuffer vb = createVertexBuffer(3, vertexData);
+
+    IndexBuffer ib = createIndexBuffer(3, indexData);
 
     for (size_t i = 0; i < vb.n; i++) {
         Vertex v = vb.data[i];
@@ -45,4 +57,9 @@ int main() {
 VertexBuffer createVertexBuffer(size_t n, Vertex *vertices) {
     VertexBuffer newVB = {n, vertices};
     return newVB;
+}
+
+IndexBuffer createIndexBuffer(size_t n, uint32_t *indices) {
+    IndexBuffer newIB = {n, indices};
+    return newIB;
 }
