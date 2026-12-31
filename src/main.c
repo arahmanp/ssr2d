@@ -1,27 +1,22 @@
-#include "SSR2D/vertex.h"
-#include "SSR2D/vertex_buffer.h"
+#include "ssr2d/vertex.h"
+#include "ssr2d/vertex_buffer.h"
+#include "ssr2d/index_buffer.h"
 #include <stddef.h>
 #include <stdio.h>
 
 int main()
 {
-    Vertex vlist[] = {
+    Vertex vertexList[] = {
         {1.2, 3.3, {255, 0, 0}},
         {-1.0, 4.0, {0, 255, 0}},
         {0.2, 1.0, {0, 0, 255}},
     };
 
-    VertexBuffer vbuf = createVertexBuffer(3, vlist);
+    VertexBuffer vb = createVertexBuffer(3, vertexList);
 
-    for (size_t i = 0; i < vbuf.n; i++)
-    {
-        Vertex current_vertex = vbuf.buffer[i];
+    size_t indexList[] = {
+        0, 1, 2
+    };
 
-        printf("x = %f\n", current_vertex.x);
-        printf("y = %f\n", current_vertex.y);
-        printf("color = (%u, %u, %u)\n", current_vertex.color.red, current_vertex.color.green,
-               current_vertex.color.blue);
-
-        printf("\n");
-    }
+    IndexBuffer ib = createIndexBuffer(3, indexList);
 }
