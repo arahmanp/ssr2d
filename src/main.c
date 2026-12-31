@@ -18,15 +18,14 @@ typedef struct {
     Color color;
 } Vertex;
 
-// Vertex buffer stores vertices in an array
+// Vertex buffer stores all vertices in the world space in an array
 // The buffer can only stores up to 65356 vertices
 typedef struct {
     size_t n;
     Vertex *data;
 } VertexBuffer;
 
-// Index buffer stores indices that describe vertex connectivity in an array
-// The index has type uint32_t to store up to 65536 vertices
+// Index buffer stores indices that describe vertex connectivity in the world space
 typedef struct {
     size_t n;
     uint16_t *data;
