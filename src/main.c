@@ -33,6 +33,14 @@ typedef struct {
     uint16_t *buffer;
 } IndexBuffer;
 
+// A fragmet is a candidate pixel from rasterization process. For this time, its structure is same as Pixel.
+// It will be useful when we implement Z-Buffer for depth test.
+typedef struct {
+    uint16_t x;
+    uint16_t y;
+    Color color;
+} Fragment;
+
 // A pixel
 typedef struct {
     uint16_t x;
