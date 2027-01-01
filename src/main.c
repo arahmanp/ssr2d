@@ -47,6 +47,12 @@ typedef struct {
     Pixel *buffer;
 } FrameBuffer;
 
+// A camera defines viewpoint in the world space
+typedef struct {
+    double x;
+    double y;
+} Camera;
+
 // FUNCTIONS DECLARATION
 
 // A function to create vertex buffer that contains n vertices
@@ -57,6 +63,9 @@ IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
 
 // A function to create frame buffer with given size
 FrameBuffer createFrameBuffer(size_t width, size_t height);
+
+// A function to create camera object on given position in thw world space
+Camera createCamera(double x, double y);
 
 int main() {
     Vertex vertexData[] = {
@@ -112,4 +121,9 @@ FrameBuffer createFrameBuffer(size_t width, size_t height) {
     }
     
     return newFB;
+}
+
+Camera createCamera(double x, double y) {
+    Camera newCam = {x, y};
+    return newCam;
 }
