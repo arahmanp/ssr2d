@@ -26,6 +26,7 @@ typedef struct {
 } VertexBuffer;
 
 // Index buffer stores indices that describe vertex connectivity in the world space
+// The number of indices in index buffer must be a multiple of 3 because the rasterizer reads 3 indices at a time as a triangle
 typedef struct {
     size_t n;
     uint16_t *data;
