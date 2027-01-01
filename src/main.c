@@ -112,19 +112,17 @@ IndexBuffer createIndexBuffer(size_t n, uint16_t *indices) {
 }
 
 FrameBuffer createFrameBuffer(size_t width, size_t height) {
-    FrameBuffer newFB = {
-        width,
-        height,
-        (Pixel *)malloc(width * height * sizeof(Pixel))
-    };
+    Pixel buffer[width * height];
 
     for (size_t x = 0; x < width; x++) {
         for (size_t y = 0; y < height; y++) {
-            Pixel pixel = {x, y, {0, 0, 0}};
-            newFB.buffer[y * height + x] = pixel;
+            Pixel p = {x, y, {0, 0, 0}};
+            buffer[y * height + x] = p;
         }
     }
-    
+
+    FrameBuffer newFB = {width, height, buffer};
+
     return newFB;
 }
 
