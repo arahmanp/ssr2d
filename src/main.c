@@ -3,6 +3,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// CONSTANTS DEFINITION
+
+// Window width.
+const uint16_t WINDOW_WIDTH = 800;
+
+// Window height.
+const uint16_t WINDOW_HEIGHT = 600;
+
 // STRUCTS DECLARATION
 
 // RGB Color.
