@@ -5,57 +5,54 @@
 
 // STRUCTS DECLARATION
 
-// RGB Color
+// RGB Color.
 typedef struct {
     uint8_t red;
     uint8_t green;
     uint8_t blue;
 } Color;
 
-// A vertex has position in world space and color
+// A vertex is a single point in the world space. It has color and position in the world space defined by `x` and `y`.
 typedef struct {
     double x;
     double y;
     Color color;
 } Vertex;
 
-// Vertex buffer stores all vertices in the world space in an array
-// The buffer can only stores up to 65356 vertices
+// Vertex buffer stores all vertices in the world space in an array. The buffer can only store up to 65356 vertices.
 typedef struct {
     size_t n;
     Vertex *buffer;
 } VertexBuffer;
 
-// Index buffer stores indices that describe vertex connectivity in the world space
-// The number of indices in index buffer must be a multiple of 3 because the rasterizer reads 3 indices at a time as a triangle
+// Index buffer stores indices that describe vertex connectivity in the world space. The number of indices in index buffer must be a multiple of 3 because the rasterizer reads 3 indices at a time as a triangle.
 typedef struct {
     size_t n;
     uint16_t *buffer;
 } IndexBuffer;
 
-// A fragmet is a candidate pixel from rasterization process. For this time, its structure is same as Pixel.
-// It will be useful when we implement Z-Buffer for depth test.
+// A fragmet is a candidate pixel from rasterization process. For this time, its structure is exactly same as Pixel. It will be useful when we implement Z-Buffer for depth test.
 typedef struct {
     uint16_t x;
     uint16_t y;
     Color color;
 } Fragment;
 
-// A pixel
+// A pixel is a smallest addressable unit on the screen.
 typedef struct {
     uint16_t x;
     uint16_t y;
     Color color;
 } Pixel;
 
-// Frame buffer stores every pixels that will be displayed to the screen
+// Frame buffer stores every pixels that will be displayed to the screen.
 typedef struct {
     size_t width;
     size_t height;
     Pixel *buffer;
 } FrameBuffer;
 
-// A camera defines viewpoint in the world space
+// A camera defines viewpoint in the world space.
 typedef struct {
     double x;
     double y;
@@ -63,16 +60,16 @@ typedef struct {
 
 // FUNCTIONS DECLARATION
 
-// A function to create vertex buffer that contains n vertices
+// A function to create vertex buffer that contains n vertices.
 VertexBuffer createVertexBuffer(size_t n, Vertex *vertices);
 
-// A function to create index buffer that contains n indices
+// A function to create index buffer that contains n indices.
 IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
 
-// A function to create frame buffer with given size
+// A function to create frame buffer with given size.
 FrameBuffer createFrameBuffer(size_t width, size_t height);
 
-// A function to create camera object on given position in thw world space
+// A function to create camera object on given position in thw world space.
 Camera createCamera(double x, double y);
 
 int main() {
