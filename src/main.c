@@ -23,14 +23,14 @@ typedef struct {
 // The buffer can only stores up to 65356 vertices
 typedef struct {
     size_t n;
-    Vertex *data;
+    Vertex *buffer;
 } VertexBuffer;
 
 // Index buffer stores indices that describe vertex connectivity in the world space
 // The number of indices in index buffer must be a multiple of 3 because the rasterizer reads 3 indices at a time as a triangle
 typedef struct {
     size_t n;
-    uint16_t *data;
+    uint16_t *buffer;
 } IndexBuffer;
 
 // A pixel
@@ -74,7 +74,7 @@ int main() {
     IndexBuffer ib = createIndexBuffer(3, indexData);
 
     for (size_t i = 0; i < vb.n; i++) {
-        Vertex v = vb.data[i];
+        Vertex v = vb.buffer[i];
 
         printf("Vertex %zu:\n", i);
         printf("x = %f\n", v.x);
