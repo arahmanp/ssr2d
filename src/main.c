@@ -77,7 +77,7 @@ IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
 // A function to create frame buffer with given size.
 FrameBuffer createFrameBuffer(size_t width, size_t height);
 
-// A function to create camera object on given position in thw world space.
+// A function to create camera object on given position in the world space.
 Camera createCamera(double x, double y);
 
 int main() {
