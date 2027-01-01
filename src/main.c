@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -66,6 +67,14 @@ typedef struct {
     double y;
 } Camera;
 
+// Viewport on the world space.
+typedef struct {
+    double top;
+    double right;
+    double bottom;
+    double left;
+} Viewport;
+
 // FUNCTIONS DECLARATION
 
 // A function to create vertex buffer that contains n vertices.
@@ -77,8 +86,17 @@ IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
 // A function to create frame buffer with given size.
 FrameBuffer createFrameBuffer(size_t width, size_t height);
 
+// A function to set pixel at spesific position in frame buffer.
+void setPixel(FrameBuffer *fb, size_t x, size_t y, Pixel pixel);
+
 // A function to create camera object on given position in the world space.
 Camera createCamera(double x, double y);
+
+// A function to calculate area of triangle formed of 3 points.
+double calculateArea(int x1, int y1, int x2, int y2, int x3, int y3);
+
+// A function to rasterize objects and returns a frame buffer containing drawn pixels.
+FrameBuffer rasterize(uint16_t windowWidth, uint16_t windowHeight, const VertexBuffer *vb, const IndexBuffer *ib, const Camera *camera);
 
 int main() {
     Vertex vertexData[] = {
@@ -134,7 +152,82 @@ FrameBuffer createFrameBuffer(size_t width, size_t height) {
     return newFB;
 }
 
+void setPixel(FrameBuffer *fb, size_t x, size_t y, Pixel pixel) {
+    fb->buffer[y * fb->height + x] = pixel;
+}
+
 Camera createCamera(double x, double y) {
     Camera newCam = {x, y};
     return newCam;
+}
+
+double calculateArea(int x1, int y1, int x2, int y2, int x3, int y3) {
+    return abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2.0;
+}
+
+FrameBuffer rasterize(uint16_t windowWidth, uint16_t windowHeight, const VertexBuffer *vb, const IndexBuffer *ib, const Camera *camera) {
+    FrameBuffer fb = createFrameBuffer(windowWidth, windowHeight);
+    Fragment fragmentList[(size_t)windowWidth * windowHeight];
+    size_t fragmentCounter = 0;
+
+    Viewport vp = {
+        camera->y + 1.0,
+        camera->x + (double)windowWidth / windowHeight,
+        camera->y - 1.0,
+        camera->x - (double)windowWidth / windowHeight
+    };
+
+    double c = (double)windowWidth / (vp.right - vp.left);
+    double d = -((double)windowWidth * vp.left) / (vp.right - vp.left);
+    double e = (double)windowHeight / (vp.top - vp.bottom);
+    double f = -((double)windowHeight * vp.bottom) / (vp.top - vp.bottom);
+
+    for (size_t i = 0; i < ib->n; i += 3) {
+        Fragment fragments[3];
+
+        for (size_t j = i; j < i + 3; j++) {
+            Vertex vertex = vb->buffer[ib->buffer[j]];
+
+            Fragment newFragment = {
+                floor(c * vertex.x + d),
+                floor(e * vertex.y + f),
+                vertex.color
+            };
+
+            fragments[j - i] = newFragment;
+            fragmentList[fragmentCounter++] = newFragment;
+        }
+
+        uint16_t minX = UINT16_MAX;
+        uint16_t maxX = 0;
+        uint16_t minY = UINT16_MAX;
+        uint16_t maxY = 0;
+
+        for (size_t j = 0; j < 3; j++) {
+            minX = (fragments[j].x < minX) ? fragments[j].x : minX;
+            maxX = (fragments[j].x > maxX) ? fragments[j].x : maxX;
+            minY = (fragments[j].y < minY) ? fragments[j].y : minY;
+            maxY = (fragments[j].y > maxY) ? fragments[j].y : maxY;
+        }
+
+        double triangleArea = calculateArea(fragments[0].x, fragments[0].y, fragments[1].x, fragments[1].y, fragments[2].x, fragments[2].y);
+
+        for (uint16_t x = minX; x <= maxX ; x++) {
+            for (uint16_t y = minY; y <= maxY; y++) {
+                // using barycentric coordinates to determine pixel position and color interpolation
+                // contribution of fragment[0]
+                double alpha = calculateArea(x, y, fragments[1].x, fragments[1].y, fragments[2].x, fragments[2].y) / triangleArea;
+                // contribution of fragment[1]
+                double beta = calculateArea(x, y, fragments[0].x, fragments[0].y, fragments[2].x, fragments[2].y) / triangleArea;
+                // contribution of fragment[2]
+                double gamma = calculateArea(x, y, fragments[0].x, fragments[0].y, fragments[1].x, fragments[1].y) / triangleArea;
+
+                if (alpha >= 0 && beta >= 0 && gamma >= 0) {
+                    // pixel is inside the triangle
+                }
+            }
+        }
+    }
+    
+    return fb;
 }
