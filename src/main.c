@@ -42,8 +42,8 @@ typedef struct {
 
 // Frame buffer stores every pixels that will be displayed to the screen
 typedef struct {
-    uint32_t width;
-    uint32_t height;
+    size_t width;
+    size_t height;
     Pixel *buffer;
 } FrameBuffer;
 
@@ -56,7 +56,7 @@ VertexBuffer createVertexBuffer(size_t n, Vertex *vertices);
 IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
 
 // A function to create frame buffer with given size
-FrameBuffer createFrameBuffer(uint32_t width, uint32_t height);
+FrameBuffer createFrameBuffer(size_t width, size_t height);
 
 int main() {
     Vertex vertexData[] = {
@@ -97,7 +97,7 @@ IndexBuffer createIndexBuffer(size_t n, uint16_t *indices) {
     return newIB;
 }
 
-FrameBuffer createFrameBuffer(uint32_t width, uint32_t height) {
+FrameBuffer createFrameBuffer(size_t width, size_t height) {
     FrameBuffer newFB = {
         width,
         height,
