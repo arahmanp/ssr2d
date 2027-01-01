@@ -103,5 +103,13 @@ FrameBuffer createFrameBuffer(size_t width, size_t height) {
         height,
         (Pixel *)malloc(width * height * sizeof(Pixel))
     };
+
+    for (size_t x = 0; x < width; x++) {
+        for (size_t y = 0; y < height; y++) {
+            Pixel pixel = {x, y, {0, 0, 0}};
+            newFB.buffer[y * height + x] = pixel;
+        }
+    }
+    
     return newFB;
 }
