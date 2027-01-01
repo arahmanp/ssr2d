@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 // STRUCTS DECLARATION
 
@@ -32,6 +33,20 @@ typedef struct {
     uint16_t *data;
 } IndexBuffer;
 
+// A pixel
+typedef struct {
+    uint16_t x;
+    uint16_t y;
+    Color color;
+} Pixel;
+
+// Frame buffer stores every pixels that will be displayed to the screen
+typedef struct {
+    uint32_t width;
+    uint32_t height;
+    Pixel *buffer;
+} FrameBuffer;
+
 // FUNCTIONS DECLARATION
 
 // A function to create vertex buffer that contains n vertices
@@ -39,6 +54,9 @@ VertexBuffer createVertexBuffer(size_t n, Vertex *vertices);
 
 // A function to create index buffer that contains n indices
 IndexBuffer createIndexBuffer(size_t n, uint16_t *indices);
+
+// A function to create frame buffer with given size
+FrameBuffer createFrameBuffer(uint32_t width, uint32_t height);
 
 int main() {
     Vertex vertexData[] = {
@@ -77,4 +95,13 @@ VertexBuffer createVertexBuffer(size_t n, Vertex *vertices) {
 IndexBuffer createIndexBuffer(size_t n, uint16_t *indices) {
     IndexBuffer newIB = {n, indices};
     return newIB;
+}
+
+FrameBuffer createFrameBuffer(uint32_t width, uint32_t height) {
+    FrameBuffer newFB = {
+        width,
+        height,
+        (Pixel *)malloc(width * height * sizeof(Pixel))
+    };
+    return newFB;
 }
